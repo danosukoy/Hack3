@@ -24,6 +24,7 @@ export class ApiException extends Error {
     this.statusCode = statusCode;
     this.apiError = apiError;
     this.name = 'ApiException';
+    Object.setPrototypeOf(this, ApiException.prototype);
   }
 }
 

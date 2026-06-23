@@ -23,6 +23,7 @@ export default function SignalDetailPage() {
   const [updating, setUpdating] = useState(false);
   const [updateError, setUpdateError] = useState('');
   const [updateSuccess, setUpdateSuccess] = useState('');
+  const [pendingStatus, setPendingStatus] = useState<SignalStatus | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -41,6 +42,7 @@ export default function SignalDetailPage() {
 
   async function handleUpdateStatus(newStatus: SignalStatus) {
     if (!id) return;
+    setPendingStatus(newStatus);
     setUpdating(true);
     setUpdateError('');
     setUpdateSuccess('');
@@ -48,9 +50,11 @@ export default function SignalDetailPage() {
       const updated = await updateSignalStatus(id, newStatus);
       setSignal(updated);
       setUpdateSuccess(`Estado actualizado a ${newStatus}`);
+      setPendingStatus(null);
       setTimeout(() => setUpdateSuccess(''), 3000);
-    } catch (err) {
-      setUpdateError(err instanceof ApiException ? err.message : 'Error al actualizar el estado.');
+    } catch (err: any) {
+      const isApiErr = err instanceof ApiException || (err && typeof err === 'object' && 'statusCode' in err);
+      setUpdateError(isApiErr ? err.message : 'Error al actualizar el estado.');
     } finally {
       setUpdating(false);
     }
@@ -168,7 +172,7 @@ export default function SignalDetailPage() {
                   <button
                     className="btn btn-sm btn-secondary"
                     style={{ marginLeft: 'auto' }}
-                    onClick={() => { const target = signal.status === 'RECIBIDA' ? 'PROCESANDO' : 'ATENDIDA'; void handleUpdateStatus(target); }}
+                    onClick={() => pendingStatus && void handleUpdateStatus(pendingStatus)}
                     id="btn-retry-update"
                     disabled={updating}
                   >

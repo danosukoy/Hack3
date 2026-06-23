@@ -141,22 +141,26 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Demo button - visible siempre para tests */}
-        <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>o</span>
-          <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-        </div>
+        {/* Demo button - visible solo cuando IS_MOCK es true */}
+        {IS_MOCK && (
+          <>
+            <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>o</span>
+              <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+            </div>
 
-        <button
-          id="btn-demo"
-          className="btn btn-secondary btn-full"
-          type="button"
-          onClick={handleDemo}
-          style={{ marginTop: 12 }}
-        >
-          🧪 Entrar en Modo Demo
-        </button>
+            <button
+              id="btn-demo"
+              className="btn btn-secondary btn-full"
+              type="button"
+              onClick={handleDemo}
+              style={{ marginTop: 12 }}
+            >
+              🧪 Entrar en Modo Demo
+            </button>
+          </>
+        )}
 
         <p style={{ marginTop: '16px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
           Pizza Protocol · TropelCare v1.0
